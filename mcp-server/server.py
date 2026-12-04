@@ -5,7 +5,11 @@ from ueba.event_logger import init_db
 from ueba.risk_engine import analyze_behavior
 from security.monitor import monitor_tool
 
+from tools.museum_tools import register_museum_tools
+
 mcp = MCPServer("Nexus MCP Guardian")
+register_museum_tools(mcp)
+
 
 init_db()
 
