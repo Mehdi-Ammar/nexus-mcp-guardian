@@ -1,17 +1,22 @@
 
+import uvicorn
+
 from mcp.server import MCPServer
 
 from ueba.event_logger import init_db
 from ueba.risk_engine import analyze_behavior
+
 from security.monitor import monitor_tool
+from security.auth_gateway import GuardianAuthGateway
 
 from tools.museum_tools import register_museum_tools
 
-mcp = MCPServer("Nexus MCP Guardian")
-register_museum_tools(mcp)
-
 
 init_db()
+
+mcp = MCPServer("Nexus MCP Guardian")
+
+register_museum_tools(mcp)
 
 
 @mcp.tool()
@@ -22,7 +27,7 @@ def health_check() -> dict:
     return {
         "status": "online",
         "service": "Nexus MCP Guardian",
-        "version": "1.0.0"
+        "version": "1.1.0"
     }
 
 
@@ -37,5 +42,15 @@ def get_security_status() -> dict:
     return analyze_behavior(window_seconds=60)
 
 
+# Protect the MCP application with authentication
+app = GuardianAuthGateway(
+    mcp.streamable_http_app()
+)
+
+
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http")
+    uvicorn.run(
+        app,
+        host="127.0.0.1",
+        port=8000
+    )
