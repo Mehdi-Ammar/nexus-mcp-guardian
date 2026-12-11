@@ -1,0 +1,7 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html,body,#root{height:100%;margin:0}
+body{background:#e4dfd6;color:#26231f;font-family:Inter,system-ui,sans-serif}
+.contrast{filter:contrast(1.25) saturate(.9)} .dark-mode{background:#14130f;color:#ece6da}
+.glass{background:rgba(250,247,241,.86);backdrop-filter:blur(12px);border:1px solid rgba(110,88,55,.28);border-radius:14px;box-shadow:0 4px 18px rgba(40,30,15,.12)}
+.dark-mode .glass{background:rgba(28,26,22,.86);border-color:rgba(190,160,110,.25)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
